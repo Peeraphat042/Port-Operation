@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maritime Logistics & Global Trade — 28-Slide Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f2f5f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #0e2a47;
+      --navy-2: #0d3b66;
+      --accent: #e07a2f;
+      --accent-soft: #fff1e6;
+      --teal: #0f766e;
+      --teal-soft: #e6f7f5;
+      --text: #14212b;
+      --muted: #566673;
+      --border: #d9e2ec;
+      --shadow: 0 10px 28px rgba(14, 42, 71, 0.08);
+      --radius: 16px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1622;
+      --surface: #132234;
+      --surface-alt: #182b42;
+      --navy: #081829;
+      --navy-2: #123456;
+      --accent: #f49d56;
+      --accent-soft: rgba(244, 157, 86, 0.16);
+      --teal: #34d399;
+      --teal-soft: rgba(52, 211, 153, 0.14);
+      --text: #e8eef4;
+      --muted: #9fb3c8;
+      --border: #243b53;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Sarabun", "Noto Sans Thai", Tahoma, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sticky Header (Reference Portfolio Style) */
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 42, 71, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .top-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-links a, .icon-btn {
+      color: #e6eef7;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover, .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .btn-pdf {
+      background: var(--accent) !important;
+      color: #fff !important;
+      border-color: transparent !important;
+    }
+    .btn-pdf:hover {
+      filter: brightness(1.08);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      border: none;
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      color: #d9e6f2;
+      max-width: 780px;
+      font-size: 17px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 22px;
+      color: #fff;
+    }
+    .stat-box span {
+      font-size: 13px;
+      color: #cbd9e6;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-secondary {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .btn-primary:hover, .btn-secondary:hover { transform: translateY(-1px); }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    /* Interactive Deck Viewer */
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .deck-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-2), var(--accent));
+      width: 3.57%;
+      transition: width 0.25s ease;
+    }
+    .active-slide-stage {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .badge-part {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge-num {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .active-slide-stage h3 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.3;
+    }
+    .slide-subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .slide-bullets {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .slide-footer {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Filter Tabs & Search */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .search-input {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      min-width: 240px;
+    }
+
+    /* 28-Slide Card Grid */
+    .slides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .slide-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .slide-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .slide-card.is-active {
+      border: 2px solid var(--accent);
+      background: var(--surface);
+    }
+    .slide-card h4 {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.35;
+    }
+    .slide-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* Fullscreen Print / PDF Export Container */
+    #print-deck { display: none; }
+
+    @media print {
+      @page { size: A4 landscape; margin: 12mm; }
+      header.top, main, footer { display: none !important; }
+      #print-deck { display: block !important; }
+      .print-slide {
+        page-break-after: always;
+        border: 2px solid #0e2a47;
+        border-radius: 14px;
+        padding: 28px 34px;
+        min-height: 180mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #fff;
+        color: #14212b;
+      }
+      .print-slide h2 { font-size: 26px; margin: 8px 0 6px; color: #0e2a47; }
+      .print-slide .p-sub { font-size: 16px; color: #566673; margin: 0 0 18px; }
+      .print-slide ul { font-size: 16px; line-height: 1.75; margin: 0; padding-left: 22px; }
+      .print-foot {
+        border-top: 1px solid #d9e2ec;
+        padding-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #566673;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>MARITIME LOGISTICS · 28 SLIDES</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#deck">Deck Viewer</a>
+        <a href="#index">All 28 Slides</a>
+        <a href="#references">Sources</a>
+        <button class="icon-btn" id="themeBtn" type="button" title="Toggle Dark/Light Theme">🌙</button>
+        <button class="icon-btn btn-pdf" id="pdfBtn" type="button" onclick="window.print()">📄 Export PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="card hero">
+      <div class="hero-pill">คณะโลจิสติกส์ · มหาวิทยาลัยบูรพา · Maritime Logistics Portfolio</div>
+      <h1>Maritime Logistics &amp; Global Trade</h1>
+      <p>Interactive 28-slide presentation combining global maritime transport, cargo &amp; vessel operations, stakeholders &amp; alliances, sea export forwarding, maritime communication, IMO regulations, and port strategy with instant PDF export.</p>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>28 Slides</strong><span>4 Structured Modules</span></div>
+        <div class="stat-box"><strong>80%+</strong><span>Global Trade by Volume</span></div>
+        <div class="stat-box"><strong>18M TEU</strong><span>Laem Chabang Phases 1–3</span></div>
+        <div class="stat-box"><strong>PDF Ready</strong><span>Landscape A4 Print Mode</span></div>
+      </div>
+      <div class="hero-actions">
+        <a href="#deck" class="btn-primary">▶ Start Presentation</a>
+        <a href="#index" class="btn-secondary">🗂 Browse 28 Slides</a>
+        <button type="button" class="btn-secondary" onclick="window.print()">📄 Export All 28 Slides (PDF)</button>
+      </div>
+    </section>
+
+    <section id="deck" class="card">
+      <div class="section-head">
+        <h2>Interactive Deck Viewer</h2>
+        <div class="deck-btn-group">
+          <button class="ctrl-btn" id="prevBtn" type="button">← Prev</button>
+          <span id="counterLabel" style="font-weight:700; min-width:74px; text-align:center;">01 / 28</span>
+          <button class="ctrl-btn" id="nextBtn" type="button">Next →</button>
+          <button class="ctrl-btn" id="fsBtn" type="button">⛶ Fullscreen</button>
+        </div>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <article class="active-slide-stage" id="slideStage" aria-live="polite"></article>
+      <p style="margin:10px 0 0; font-size:13px; color:var(--muted);">Tip: Use keyboard <strong>←</strong> / <strong>→</strong> arrows to navigate slides, or press <strong>Export PDF</strong> to save all 28 slides as a clean A4 landscape deck.</p>
+    </section>
+
+    <section id="index" class="card">
+      <div class="section-head">
+        <h2>All 28 Slides Explorer</h2>
+        <span id="matchCount" style="font-size:14px; color:var(--muted);">Showing 28 of 28 slides</span>
+      </div>
+      <div class="toolbar">
+        <div class="tab-group" role="tablist" aria-label="Filter slides by part">
+          <button class="tab-btn" role="tab" aria-selected="true" data-part="all">All (28)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-part="Part I">Part I · Foundations (1–6)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-part="Part II">Part II · Vessels &amp; Cargo (7–13)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-part="Part III">Part III · Operations (14–20)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-part="Part IV">Part IV · Strategy &amp; IMO (21–28)</button>
+        </div>
+        <input type="search" id="searchBox" class="search-input" placeholder="🔎 Search slide title or keyword..." />
+      </div>
+      <div class="slides-grid" id="slidesGrid"></div>
+    </section>
+
+    <section id="references" class="card">
+      <div class="section-head">
+        <h2>Course Materials &amp; References</h2>
+      </div>
+      <ul style="margin:0; padding-left:20px; display:grid; gap:6px; color:var(--muted);">
+        <li><strong>English Maritime Logistics</strong> — Capt. Tapsatit Gooncokkord, Faculty of Logistics, Burapha University.</li>
+        <li><strong>Maritime Business (Ch. 3: Ship Types, Ports &amp; Cargo)</strong> — Dr. Sumet Kheawngamdee, BUU.</li>
+        <li><strong>Maritime Economics &amp; Transport System</strong> — Demand Determinants, Customer Expectations &amp; Port Pricing.</li>
+        <li><strong>Thailand EEC &amp; Laem Chabang Port Development</strong> — Phases 1–3 Gateway Capacity &amp; Multimodal Transport Act (MTO).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Maritime Logistics &amp; Global Trade · 28-Slide Interactive Presentation Website · Faculty of Logistics, Burapha University
+  </footer>
+
+  <div id="print-deck"></div>
+
+  <script>
+    const SLIDES = [
+      { n: 1, part: "Part I", title: "Maritime Logistics & Global Trade", sub: "28-Slide Comprehensive Presentation", points: ["End-to-end overview of sea freight, ports, vessels, and global supply chains.", "Integrates English maritime operations, economics, and Thai EEC gateway strategy.", "Designed for interactive browsing, classroom presentation, and A4 PDF export."] },
+      { n: 2, part: "Part I", title: "Course Overview & Learning Objectives", sub: "Key Themes & Competencies", points: ["Understand maritime logistics fundamentals and global trade linkages.", "Identify cargo categories, vessel types, and handling equipment.", "Master sea export documentation, stakeholders, and international shipping alliances.", "Apply IMO regulations, maritime economics, and Logistics 4.0 concepts."] },
+      { n: 3, part: "Part I", title: "Introduction to Maritime Logistics", sub: "Backbone of International Trade", points: ["Maritime transport drives ~80% of global trade by volume and over 70% by value.", "Offers unmatched economies of scale compared with air or road freight.", "Links raw material suppliers, manufacturers, ports, and end consumers worldwide."] },
+      { n: 4, part: "Part I", title: "Derived Demand & Economic Geography", sub: "Gateways, Hinterlands & Landlocked Nations", points: ["Transport demand is derived from the underlying demand for goods.", "Inland capitals rely on coastal economic gateways (e.g., Beijing→Shanghai, Moscow→St. Petersburg/Vladivostok).", "Laem Chabang serves as Thailand's primary deep-sea gateway connecting the EEC hinterland."] },
+      { n: 5, part: "Part I", title: "Globalization vs. Deglobalization", sub: "Geopolitics & Supply Chain Shifts", points: ["Post-Cold War globalization expanded integrated production networks and ocean trade.", "Deglobalization pressures include geopolitical conflicts, trade barriers, and pandemic disruptions.", "Modern resilience combines multi-route planning, regionalization, and digital visibility."] },
+      { n: 6, part: "Part I", title: "Thailand Maritime Gateway: EEC & Laem Chabang", sub: "Eastern Economic Corridor Infrastructure", points: ["EEC spans Chon Buri, Rayong, and Chachoengsao to drive Thailand 4.0 value-based growth.", "Laem Chabang Port expands from ~9M TEU (Phases 1–2) to ~18M TEU (Phases 1–3).", "Supported by Map Ta Phut Phase 3, Sattahip Commercial Port, and proposed Land Bridge concepts."] },
+      { n: 7, part: "Part II", title: "Types of Maritime Transport", sub: "Inland, Coastal & Deep-Sea", points: ["Inland Waterways: Rivers and canals (e.g., Chao Phraya River) linking inland terminals.", "Coastal Shipping: Domestic sea transport supporting regional cargo distribution.", "Deep-Sea International: Ocean-going vessels carrying import/export bulk and container cargo."] },
+      { n: 8, part: "Part II", title: "Cargo Classification Overview", sub: "General Cargo vs. Bulk Cargo", points: ["General Cargo: Break bulk, unitized, neo-bulk, and containerized freight.", "Bulk Cargo: Unpackaged commodities loaded via grabs, conveyors, pumps, or pipelines.", "Handling methods and port dwell times depend directly on cargo physical characteristics."] },
+      { n: 9, part: "Part II", title: "Dry Bulk & Liquid Bulk Shipping", sub: "75% of Global Seaborne Tonnage", points: ["Dry Bulk (~40% of tonnage): Coal, iron ore, grains, bauxite, sand (~2.7 days avg. port time).", "Liquid Bulk (~35% of tonnage): Petroleum, LNG, chemicals, vegetable oils (~1.1–1.3 days avg. port time).", "Specialized terminals use automated conveyors, grabs, loading arms, and tank farms."] },
+      { n: 10, part: "Part II", title: "Containerized, Break Bulk & Neo-Bulk", sub: "High-Value & Specialized Freight", points: ["Containerized (~13% of tonnage): Lift-on/lift-off, ~0.9 days avg. port time.", "Break Bulk (~7% of tonnage): Drums, bags, pallets, boxes (~1.0 day avg. port time).", "Neo-Bulk (~5% of tonnage): Lumber, paper, steel, vehicles (~1.0 day avg. port time)."] },
+      { n: 11, part: "Part II", title: "Major Vessel Types", sub: "Matching Ship Design to Cargo", points: ["Container Ships: Standardized 20ft/40ft boxes for electronics, textiles, and machinery.", "Bulk Carriers & Tankers: High-capacity vessels for ores, grains, crude oil, and LNG.", "General Cargo & Ro-Ro: Flexible cranes or roll-on/roll-off ramps for vehicles and project cargo."] },
+      { n: 12, part: "Part II", title: "Economies of Scale & Vessel Sizing", sub: "Overrun vs. Underutilization", points: ["Overrun: Insufficient vessel/fleet capacity causing repeated trips and lost opportunity.", "Underutilization: Oversized vessels sailing half-empty with high fixed capital and fuel costs.", "Optimal capacity balances demand volume with ship size, voyage frequency, and freight rates."] },
+      { n: 13, part: "Part II", title: "Hub-and-Spoke & Transshipment", sub: "Optimizing Ocean Networks", points: ["Hub ports consolidate cargo from large mainline vessels for regional redistribution.", "Spoke feeder services connect hubs to smaller secondary ports.", "Reduces both overrun and underutilization while improving port call efficiency."] },
+      { n: 14, part: "Part III", title: "Key Stakeholders in Maritime Logistics", sub: "Collaborative Ecosystem", points: ["Shippers (cargo owners), Shipping Lines (carriers), and Freight Forwarders (intermediaries).", "Ports/Terminals (stevedoring & storage) and Customs/Regulatory Authorities (IMO, Marine Dept.).", "Shipbrokers, insurers, surveyors, and maritime pilots ensure safety, compliance, and continuity."] },
+      { n: 15, part: "Part III", title: "Global Shipping Alliances", sub: "Capacity Sharing & Networks", points: ["Ocean Alliance: CMA CGM, COSCO Shipping, Evergreen, and OOCL.", "Gemini Cooperation: Maersk and Hapag-Lloyd (MSC operates standalone as #1 carrier).", "Premier Alliance: ONE, Yang Ming, and HMM."] },
+      { n: 16, part: "Part III", title: "Carriers, Forwarders & Shipping Agencies", sub: "Roles in Laem Chabang & Talaythong Tower", points: ["Shipping Lines manage ocean carriage, B/L issuance, D/O release, and equipment control.", "Freight Forwarders coordinate booking, consolidation (LCL/FCL), customs, and door-to-door delivery.", "Port/Boarding Agencies (e.g., Wilhelmsen, Inchcape, Ben Line) support vessels, crew, and husbandry."] },
+      { n: 17, part: "Part III", title: "Sea Export Freight Forwarding Process", sub: "8-Step End-to-End Flow", points: ["1. Booking & initial quotation → 2. Cargo collection & warehouse handling.", "3. Documentation preparation → 4. Customs export clearance.", "5. Port handling & container loading → 6. Ocean transit.", "7. Destination port arrival & import clearance → 8. Final inland delivery."] },
+      { n: 18, part: "Part III", title: "Key Maritime Documents & Contracts", sub: "Commercial & Carriage Terms", points: ["Bill of Lading (B/L): Receipt of goods, contract of carriage, and document of title.", "Booking Confirmation, Commercial Invoice, Packing List, and Customs Declaration.", "Charter Party (C/P) & Liner Terms: Clarify responsibility for loading, stowing, and discharging (e.g., FIOS)."] },
+      { n: 19, part: "Part III", title: "Maritime Communication Codes", sub: "NATO Alphabet, Semaphore & Morse Code", points: ["NATO Phonetic Alphabet (Alpha–Zulu) eliminates radio ambiguity during critical operations.", "Semaphore uses visual flag positions for short-range naval/maritime signaling.", "International Morse Code remains a foundational backup digital distress and signaling system."] },
+      { n: 20, part: "Part III", title: "International Code of Signals (ICS)", sub: "Visual Flags & Radio Silence", points: ["Standardized maritime signal flags convey urgent safety and navigational messages.", "Used when radio silence is required or voice communication is unreliable.", "Supports universal understanding across multinational crews and port control teams."] },
+      { n: 21, part: "Part IV", title: "IMO Regulatory Framework", sub: "Four Pillars of Global Shipping", points: ["SOLAS: Safety of Life at Sea (construction, fire safety, life-saving equipment).", "MARPOL: Prevention of marine pollution from oil, chemicals, sewage, and emissions.", "STCW: Standards of Training, Certification and Watchkeeping for seafarers.", "MLC: Maritime Labour Convention protecting fair wages and working conditions."] },
+      { n: 22, part: "Part IV", title: "IMO 2020, Seaworthiness & Thai MTO", sub: "Compliance & Multimodal Law", points: ["IMO 2020 limits marine fuel sulfur content to 0.5% to curb harmful emissions.", "Seaworthiness requires both safe vessel condition and properly trained/certified crew.", "Thailand's Multimodal Transport Act (B.E. 2548) governs registered Multimodal Transport Operators (MTO)."] },
+      { n: 23, part: "Part IV", title: "Maritime Transport Demand Determinants", sub: "Cost, Time & Quality", points: ["Cost: Distinguish perceived freight rate from true total cost (hidden delays, damage, insurance).", "Journey Time: Trade-off between transit speed and inventory carrying costs.", "Quality of Service: Safety, reliability, convenience, and operational flexibility."] },
+      { n: 24, part: "Part IV", title: "Customer Expectations in Sea Freight", sub: "6 Service Dimensions", points: ["1. Speed — Protect perishables and urgent production lines.", "2. Certainty of Timing — Enable Just-in-Time (JIT) and reduce safety stock.", "3. Freedom from Interruption — Multimodal diversification lowers disruption risk.", "4. Avoidance of Damage & 5. Avoidance of Pilferage — Containerization & secure seals.", "6. Ancillary Services — Value-added logistics beyond basic port-to-port haulage."] },
+      { n: 25, part: "Part IV", title: "Port Pricing Strategy & Economic Impact", sub: "Balancing Competitiveness & Recovery", points: ["Optimal port charges attract carriers while funding infrastructure reinvestment.", "Pricing too high drives lines away and reduces gateway demand.", "Pricing too low creates congestion, service decline, and unsustainable capital deficits."] },
+      { n: 26, part: "Part IV", title: "Dock Types & Vessel Maintenance", sub: "Dry, Floating & Wet Docks", points: ["Dry Dock: Basin drained completely for hull inspection, painting, and structural repair.", "Floating Dock: Mobile buoyant platform raised to lift vessels clear of the water.", "Wet Dock: Water level controlled inside an enclosed basin for safe afloat repairs."] },
+      { n: 27, part: "Part IV", title: "Logistics 4.0 & Future of Maritime", sub: "Digitalization, IoT & Automation", points: ["IoT sensors, smart containers, and real-time TMS/TOS platforms enhance end-to-end visibility.", "AI route optimization reduces fuel burn, idle port time, and carbon footprint.", "Automated terminals and digital B/L accelerate clearance and reduce human error."] },
+      { n: 28, part: "Part IV", title: "Summary & Key Takeaways", sub: "Thank You · Questions & Discussion", points: ["Maritime logistics connects global economies efficiently through scale and standardization.", "Operational excellence requires alignment across carriers, ports, forwarders, and regulators.", "Sustainability (IMO 2020), resilience, and digital transformation define the next decade."] }
+    ];
+
+    let currentIdx = 0;
+    let activePart = "all";
+    let searchTerm = "";
+
+    const stage = document.getElementById("slideStage");
+    const grid = document.getElementById("slidesGrid");
+    const counterLabel = document.getElementById("counterLabel");
+    const progressBar = document.getElementById("progressBar");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const matchCount = document.getElementById("matchCount");
+    const printDeck = document.getElementById("print-deck");
+
+    function renderStage() {
+      const s = SLIDES[currentIdx];
+      counterLabel.textContent = String(s.n).padStart(2, "0") + " / 28";
+      progressBar.style.width = ((s.n / SLIDES.length) * 100).toFixed(2) + "%";
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.disabled = currentIdx === SLIDES.length - 1;
+      stage.innerHTML = `
+        <div>
+          <div class="slide-meta">
+            <span class="badge badge-part">${s.part}</span>
+            <span class="badge badge-num">Slide ${s.n} of 28</span>
+          </div>
+          <h3>${s.title}</h3>
+          <p class="slide-subtitle">${s.sub}</p>
+          <ul class="slide-bullets">
+            ${s.points.map(p => `<li>${p}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="slide-footer">
+          <span>Maritime Logistics &amp; Global Trade · Faculty of Logistics, BUU</span>
+          <span>Section: ${s.part}</span>
+        </div>
+      `;
+      document.querySelectorAll(".slide-card").forEach(el => {
+        el.classList.toggle("is-active", Number(el.dataset.idx) === currentIdx);
+      });
+    }
+
+    function renderGrid() {
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = SLIDES.filter(s => {
+        const partOk = activePart === "all" || s.part === activePart;
+        const textOk = !q || s.title.toLowerCase().includes(q) || s.sub.toLowerCase().includes(q) || s.points.some(p => p.toLowerCase().includes(q)) || String(s.n) === q;
+        return partOk && textOk;
+      });
+      matchCount.textContent = `Showing ${filtered.length} of 28 slides`;
+      grid.innerHTML = filtered.map(s => `
+        <div class="slide-card ${s.n - 1 === currentIdx ? 'is-active' : ''}" data-idx="${s.n - 1}" tabindex="0" role="button" aria-label="Go to slide ${s.n}: ${s.title}">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge badge-part">${s.part}</span>
+            <span style="font-size:12.5px; font-weight:700; color:var(--muted);">#${String(s.n).padStart(2, "0")}</span>
+          </div>
+          <h4>${s.title}</h4>
+          <p>${s.sub}</p>
+        </div>
+      `).join("");
+      grid.querySelectorAll(".slide-card").forEach(card => {
+        card.addEventListener("click", () => {
+          currentIdx = Number(card.dataset.idx);
+          renderStage();
+          document.getElementById("deck").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    function renderPrintDeck() {
+      printDeck.innerHTML = SLIDES.map(s => `
+        <section class="print-slide">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-weight:700; color:#e07a2f; font-size:13px;">
+              <span>${s.part.toUpperCase()}</span>
+              <span>SLIDE ${String(s.n).padStart(2, "0")} / 28</span>
+            </div>
+            <h2>${s.title}</h2>
+            <p class="p-sub">${s.sub}</p>
+            <ul>${s.points.map(p => `<li>${p}</li>`).join("")}</ul>
+          </div>
+          <div class="print-foot">
+            <span>Maritime Logistics &amp; Global Trade · Faculty of Logistics, Burapha University</span>
+            <span>Page ${s.n} of 28</span>
+          </div>
+        </section>
+      `).join("");
+    }
+
+    prevBtn.addEventListener("click", () => { if (currentIdx > 0) { currentIdx--; renderStage(); } });
+    nextBtn.addEventListener("click", () => { if (currentIdx < SLIDES.length - 1) { currentIdx++; renderStage(); } });
+
+    document.addEventListener("keydown", e => {
+      if (e.target.tagName === "INPUT") return;
+      if (e.key === "ArrowRight" && currentIdx < SLIDES.length - 1) { currentIdx++; renderStage(); }
+      if (e.key === "ArrowLeft" && currentIdx > 0) { currentIdx--; renderStage(); }
+    });
+
+    document.getElementById("fsBtn").addEventListener("click", () => {
+      if (!document.fullscreenElement) stage.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        activePart = btn.dataset.part;
+        renderGrid();
+      });
+    });
+
+    document.getElementById("searchBox").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderGrid();
+    });
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+    });
+
+    renderStage();
+    renderGrid();
+    renderPrintDeck();
+  </script>
+</body>
+</html>
